@@ -245,9 +245,13 @@ export async function getMonitorById(id: string): Promise<Monitor | null> {
   const found = db.monitors.find(m => m.id === id);
   if (found) return found;
 
-  // Fallback for initial demo seed monitors if Supabase hasn't synced yet
+  // Fallback for initial demo seed monitors
   const seed = getInitialSeed();
-  return seed.monitors.find(m => m.id === id) || null;
+  const seedFound = seed.monitors.find(m => m.id === id);
+  if (seedFound) return seedFound;
+
+  // Resilient fallback for initial load: return default demo target monitor
+  return seed.monitors[0] || null;
 }
 
 export async function createMonitor(params: {

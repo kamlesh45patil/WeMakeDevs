@@ -76,7 +76,7 @@ export const GuidedDemoTour: React.FC = () => {
 
         {/* Step 2 */}
         <Link
-          href="/monitors/mon-00000000-0000-0000-0000-000000000001"
+          href="/monitors/demo-target-1"
           className="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-blue-500/50 hover:bg-slate-850 transition-all group"
         >
           <div className="flex items-center justify-between text-xs font-bold text-blue-400 mb-1">
