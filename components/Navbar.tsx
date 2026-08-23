@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
-import { Shield, Sparkles, Plus, PlayCircle, Terminal, RefreshCcw } from 'lucide-react';
+import { ThemeToggle } from './ThemeToggle';
+import { Shield, Sparkles, Plus, PlayCircle, Terminal } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
   return (
@@ -58,13 +59,15 @@ export const Navbar: React.FC = () => {
           </nav>
         </div>
 
-        {/* Right side badges & CTA */}
-        <div className="flex items-center gap-3">
+        {/* Right side badges, Theme Toggle & CTA */}
+        <div className="flex items-center gap-2.5">
           <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs text-slate-300">
             <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-            <span>Claude AI Explained</span>
+            <span>Gemini AI Explained</span>
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 glow-emerald" />
           </div>
+
+          <ThemeToggle />
 
           <Link
             href="/monitors/new"
