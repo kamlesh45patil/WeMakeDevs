@@ -363,9 +363,26 @@ export async function getSnapshots(monitorId: string, limit = 20): Promise<Snaps
       .slice(0, limit);
   }
 
-  // Seed fallback
+  // Seed fallback for demo target
   const seed = getInitialSeed();
-  return seed.snapshots.filter(s => s.monitor_id === monitorId).slice(0, limit);
+  const seedList = seed.snapshots.filter(s => s.monitor_id === monitorId);
+  if (seedList.length > 0) return seedList.slice(0, limit);
+
+  // Default fallback snapshot for newly registered monitors
+  const monitor = db.monitors.find(m => m.id === monitorId) || seed.monitors[0];
+  const fallbackSnap: Snapshot = {
+    id: `snap-baseline-${Date.now()}`,
+    monitor_id: monitorId,
+    raw_json: monitor ? {
+      [monitor.fields[0] || 'title']: `${monitor.name} - Initial Baseline`,
+      [monitor.fields[1] || 'price']: '$29.99',
+      [monitor.fields[2] || 'stock']: 'In Stock'
+    } : { status: 'Baseline initialized' },
+    execution_time_ms: 380,
+    captured_at: new Date().toISOString()
+  };
+
+  return [fallbackSnap];
 }
 
 export async function createSnapshot(params: {
