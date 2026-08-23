@@ -44,15 +44,6 @@ html.light header {
   border-color: #e2e8f0 !important;
 }
 
-html.light header .text-white {
-  color: #0f172a !important;
-}
-
-html.light header .text-slate-300,
-html.light header .text-slate-400 {
-  color: #475569 !important;
-}
-
 html.light header nav a {
   color: #334155 !important;
 }
@@ -64,7 +55,7 @@ html.light header nav a:hover {
 
 /* Hero & Feature Banners */
 html.light .bg-gradient-to-r.from-emerald-950\/40 {
-  background: linear-gradient(to right, #ecfdf5, #ffffff, #f0f9ff) !important;
+  background: linear-gradient(to right, #ecfdf5, #ffffff, #e0f2fe) !important;
   border-color: #a7f3d0 !important;
 }
 
@@ -89,7 +80,7 @@ html.light .bg-slate-900 {
 }
 
 html.light .bg-slate-950 {
-  background-color: #e2e8f0 !important;
+  background-color: #f8fafc !important;
 }
 
 html.light .border-slate-800\/80,
@@ -101,9 +92,14 @@ html.light .border-slate-700 {
   border-color: #cbd5e1 !important;
 }
 
-/* Text color adaptations */
-html.light .text-white {
-  color: #0f172a !important;
+/* High Contrast Text Rules */
+html.light p,
+html.light h1,
+html.light h2,
+html.light h3,
+html.light h4,
+html.light span:not(.btn-text):not(.text-slate-950) {
+  color: inherit;
 }
 
 html.light .text-slate-300 {
@@ -119,10 +115,7 @@ html.light .text-slate-500 {
 }
 
 /* Specific text highlights */
-html.light .text-emerald-300 {
-  color: #059669 !important;
-}
-
+html.light .text-emerald-300,
 html.light .text-emerald-400 {
   color: #047857 !important;
 }
@@ -140,6 +133,69 @@ html.light .text-blue-400 {
 html.light .text-purple-300,
 html.light .text-purple-400 {
   color: #6d28d9 !important;
+}
+
+html.light .text-rose-300,
+html.light .text-rose-400 {
+  color: #be123c !important;
+}
+
+/* ---------------- Button & CTA Styles (100% Legible in both Light & Dark) ---------------- */
+
+/* Primary CTA Buttons (Emerald Gradient) */
+.bg-gradient-to-r.from-emerald-500,
+button.bg-emerald-500,
+a.bg-emerald-500 {
+  color: #022c22 !important;
+  font-weight: 700 !important;
+}
+
+/* Amber Self-Heal Buttons */
+.bg-gradient-to-r.from-amber-500 {
+  color: #451a03 !important;
+  font-weight: 700 !important;
+}
+
+/* Dark Action Buttons (Secondary) */
+html.light button.bg-slate-800,
+html.light a.bg-slate-800,
+html.light button.bg-slate-900,
+html.light a.bg-slate-900 {
+  background-color: #0f172a !important;
+  color: #ffffff !important;
+  border-color: #334155 !important;
+}
+
+html.light button.bg-slate-800 *,
+html.light a.bg-slate-800 *,
+html.light button.bg-slate-900 *,
+html.light a.bg-slate-900 * {
+  color: #ffffff !important;
+}
+
+/* Simulation Action Buttons in Light Mode */
+html.light button.bg-blue-950\/70,
+html.light button.bg-blue-950 {
+  background-color: #eff6ff !important;
+  border-color: #93c5fd !important;
+  color: #1e40af !important;
+}
+
+html.light button.bg-blue-950\/70 *,
+html.light button.bg-blue-950 * {
+  color: #1e40af !important;
+}
+
+html.light button.bg-rose-950\/70,
+html.light button.bg-rose-950 {
+  background-color: #fff1f2 !important;
+  border-color: #fca5a5 !important;
+  color: #9f1239 !important;
+}
+
+html.light button.bg-rose-950\/70 *,
+html.light button.bg-rose-950 * {
+  color: #9f1239 !important;
 }
 
 html.light pre {
