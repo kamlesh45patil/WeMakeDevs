@@ -21,7 +21,7 @@ const BRIGHTDATA_BASE_URL = 'https://api.brightdata.com';
  * Generates contextual, realistic field values based on monitor URL and field names.
  * Each monitor site gets unique data — no more same gaming mouse values for every site!
  */
-function generateContextualData(url: string, fields: string[]): Record<string, any> {
+export function generateContextualData(url: string, fields: string[]): Record<string, any> {
   const result: Record<string, any> = {};
   const urlLower = url.toLowerCase();
 
